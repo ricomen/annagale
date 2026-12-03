@@ -117,11 +117,26 @@ export class MhzCart {
       productsButtons.forEach(e=>e.innerHTML='ПРОДОЛЖИТЬ');
     }
 
-    this.loaderHide();
+    this.loaderHide({ immediate: true });
     this.setStepsHeightHandler();
     this.setCartParts();
+    this.setPageLifecycleHandlers();
+
     await this.checkLocalStore()
     // !this.isSessionAjaxed ? this.sessionAjax() : null;
+  }
+  setPageLifecycleHandlers() {
+    window.addEventListener('pageshow', this.handlePageShow.bind(this));
+    window.addEventListener('pagehide', this.handlePageHide.bind(this));
+  }
+
+  handlePageShow(e) {
+    if (!e.persisted) return;
+    this.loaderHide({ immediate: true });
+    localStorage.removeItem('isOformitClicked');
+  }
+  handlePageHide(e) {
+    if (e.persisted) this.loaderHide({ immediate: true });
   }
   async checkLocalStore() {
     const isOformitClicked = localStorage.getItem('isOformitClicked');
@@ -142,16 +157,20 @@ export class MhzCart {
   loaderShow() {
     if (this.loaders.length) {
       this.loaders.forEach(e=>{
+        clearTimeout(e._loaderTimer);
         e.hidden=false;
       });
     }
   }
-  loaderHide() {
+  loaderHide({ immediate = false } = {}) {
     if (this.loaders.length) {
-      this.loaders.forEach(e=>{
-        setTimeout(() => {
-          e.hidden=true;
-        }, 1500);
+      this.loaders.forEach(e => {
+        clearTimeout(e._loaderTimer);
+        if (immediate) {
+          e.hidden = true;
+        } else {
+          e._loaderTimer = setTimeout(() => { e.hidden = true; }, 1500);
+        }
       });
     }
     if (this.container?.style?.display) {
