@@ -1674,7 +1674,7 @@ export class MhzCart {
                 setTimeout(() => {
                   const form = this.podbuttonEl.querySelector('form');
                   if (form) {
-                    const submitInput = form.querySelector('input[type="submit"');
+                    const submitInput = form.querySelector('input[type="submit"]');
                     if (submitInput) {
                       submitInput.parentElement.insertAdjacentHTML('beforeend', `
                         <button type="submit" class="payment-cart__button mhz-btn" data-confirm-button>${submitInput.value}</button>
@@ -1685,17 +1685,17 @@ export class MhzCart {
                   if (this.oformitBtn) {
                     this.oformitBtn.hidden = false;
                     this.oformitBtn.addEventListener('click',(e)=>{
-                      localStorage.setItem('isOformitClicked', true);
                       e.preventDefault();
                       e.stopPropagation();
-
+                      
                       const podButtonBtn = 
-                        this.podbuttonEl.querySelector('[data-confirm-button]') || 
-                        this.podbuttonEl.querySelector('#continue-button') || 
-                        this.podbuttonEl.querySelector('#button-confirm') || 
-                        this.podbuttonEl.querySelector('#yandexpay-button-1');
+                      this.podbuttonEl.querySelector('[data-confirm-button]') || 
+                      this.podbuttonEl.querySelector('#continue-button') || 
+                      this.podbuttonEl.querySelector('#button-confirm') || 
+                      this.podbuttonEl.querySelector('#yandexpay-button-1');
                       
                       if (podButtonBtn) {
+                        localStorage.setItem('isOformitClicked', true);
                         this.loaderShow();
                         podButtonBtn.click();
                       }
