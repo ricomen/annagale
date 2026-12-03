@@ -5,6 +5,9 @@ import { gotoBlock } from "./scroll/gotoblock.js";
 import { CHECKOUT_BASE_URL, ENDPOINTS } from "./constants.js";
 import { applyCouponState, getPromoParts, setPromoWidgetsError } from "./coupon.js";
 
+const OFORMIT_FLAG_KEY = 'isOformitClicked';
+const OFORMIT_FLAG_TTL = 10 * 60 * 1000; // 10 минут
+
 let md2 = matchMedia('(max-width: 992px)');
 export class MhzCart {
   stepEls;
@@ -133,16 +136,24 @@ export class MhzCart {
   handlePageShow(e) {
     if (!e.persisted) return;
     this.loaderHide({ immediate: true });
-    localStorage.removeItem('isOformitClicked');
+    localStorage.removeItem(OFORMIT_FLAG_KEY);
   }
   handlePageHide(e) {
     if (e.persisted) this.loaderHide({ immediate: true });
   }
   async checkLocalStore() {
-    const isOformitClicked = localStorage.getItem('isOformitClicked');
-    if (isOformitClicked == 'true') {
-      localStorage.removeItem('isOformitClicked');
-      return window.open('/', '_self')
+    const oformitFlag = localStorage.getItem(OFORMIT_FLAG_KEY);
+    if (oformitFlag !== null) {
+      localStorage.removeItem(OFORMIT_FLAG_KEY);
+      const oformitClickedAt = parseInt(oformitFlag, 10);
+
+      const isJustClicked =
+        Number.isFinite(oformitClickedAt) &&
+        Date.now() - oformitClickedAt < OFORMIT_FLAG_TTL;
+
+      if (isJustClicked) {
+        return window.open('/', '_self')
+      }
     }
 
     const next = await this.validateStepFirst();
@@ -1695,7 +1706,7 @@ export class MhzCart {
                       this.podbuttonEl.querySelector('#yandexpay-button-1');
                       
                       if (podButtonBtn) {
-                        localStorage.setItem('isOformitClicked', true);
+                        localStorage.setItem(OFORMIT_FLAG_KEY, String(Date.now()));
                         this.loaderShow();
                         podButtonBtn.click();
                       }
