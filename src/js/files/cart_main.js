@@ -44,6 +44,7 @@ export class MhzCart {
   observe;
 
   isSessionAjaxed = false;
+  oformitBound = false;
 
 
   baseUrl = CHECKOUT_BASE_URL;
@@ -137,9 +138,26 @@ export class MhzCart {
     if (!e.persisted) return;
     this.loaderHide({ immediate: true });
     localStorage.removeItem(OFORMIT_FLAG_KEY);
+    this.resetPaymentStep();
   }
   handlePageHide(e) {
     if (e.persisted) this.loaderHide({ immediate: true });
+  }
+
+  resetPaymentStep() {
+    const paymentRadios = this.paymentEl?.querySelectorAll('[data-name="payment_method"]');
+    if (paymentRadios?.length) {
+      paymentRadios.forEach(radio => { radio.checked = false; });
+    }
+    this.payment_method = null;
+
+    if (this.podbuttonEl) {
+      this.podbuttonEl.innerHTML = '';
+      this.podbuttonEl.hidden = true;
+    }
+    if (this.oformitBtn) {
+      this.oformitBtn.hidden = true;
+    }
   }
   async checkLocalStore() {
     const oformitFlag = localStorage.getItem(OFORMIT_FLAG_KEY);
@@ -1630,6 +1648,27 @@ export class MhzCart {
         this.onPaymentChange();
       }
     })
+
+    if (this.oformitBtn && !this.oformitBound) {
+      this.oformitBound = true;
+      this.oformitBtn.addEventListener('click', (evt)=> this.submitOrder(evt));
+    }
+  }
+  submitOrder(evt) {
+    evt.preventDefault();
+    evt.stopPropagation();
+
+    const podButtonBtn = 
+      this.podbuttonEl?.querySelector('[data-confirm-button]') || 
+      this.podbuttonEl?.querySelector('#continue-button') || 
+      this.podbuttonEl?.querySelector('#button-confirm') || 
+      this.podbuttonEl?.querySelector('#yandexpay-button-1');
+
+    if (!podButtonBtn) return;
+
+    localStorage.setItem(OFORMIT_FLAG_KEY, String(Date.now()));
+    this.loaderShow();
+    podButtonBtn.click();
   }
   getPaymentEl() {
     this.paymentEl = document.querySelector('.payment-cart__body');
@@ -1695,22 +1734,6 @@ export class MhzCart {
                   
                   if (this.oformitBtn) {
                     this.oformitBtn.hidden = false;
-                    this.oformitBtn.addEventListener('click',(e)=>{
-                      e.preventDefault();
-                      e.stopPropagation();
-                      
-                      const podButtonBtn = 
-                      this.podbuttonEl.querySelector('[data-confirm-button]') || 
-                      this.podbuttonEl.querySelector('#continue-button') || 
-                      this.podbuttonEl.querySelector('#button-confirm') || 
-                      this.podbuttonEl.querySelector('#yandexpay-button-1');
-                      
-                      if (podButtonBtn) {
-                        localStorage.setItem(OFORMIT_FLAG_KEY, String(Date.now()));
-                        this.loaderShow();
-                        podButtonBtn.click();
-                      }
-                    })
                   }
                 }, 500);
 
