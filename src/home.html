@@ -164,6 +164,10 @@
               </div>
             </div>
             @@include('html/_promo-cart.htm',{})
+            <div> 1
+              <div>Подарок к вашему заказу</div>
+               До аксессуара в подарок, осталось: 0
+            </div>
             <div class="products-cart__summ summ-cart">
               <div class="summ-cart__row">
                 <div class="summ-cart__key">ИТОГО</div>
@@ -564,6 +568,9 @@
                   <div class="bottom-cart__value">-500 ₽</div>
                 </div>
               </div>
+              <div> 2
+                До аксессуара в подарок, осталось: 0
+             </div>
               <div class="products-cart__summ summ-cart">
                 <div class="summ-cart__row">
                   <div class="summ-cart__key">ИТОГО</div>
@@ -594,7 +601,7 @@
               <a href="#" class="payment-cart__button mhz-btn">ОФОРМИТЬ ЗАКАЗ</a>
             </form>
           </div>
-          <div class="mhz-cart__products products-cart" data-spollers="992">
+          <div class="mhz-cart__products products-cart" data-spollers="992" x-data>
             <div class="products-cart__trigger _mmd2dn" data-spoller>
               В КОРЗИНЕ 3 ТОВАРА НА СУММУ <span>7 270 ₽</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none">
@@ -721,6 +728,65 @@
                   <div class="bottom-cart__value">-500 ₽</div>
                 </div>
               </div>
+
+              <template x-if="$store.cart.total > 0">
+                <div x-cloak class="gift-widget"
+                     x-data="{
+                       get total() {
+                         return this.$store.cart.total;
+                       },
+
+                       get target() {
+                         if (this.total < 5000) return 5000;
+                         if (this.total < 8000) return 8000;
+                         return 12000;
+                       },
+
+                       get value() {
+                         return Math.min(this.total, this.target);
+                       },
+
+                       get left() {
+                         return Math.max(0, this.target - this.total);
+                       },
+
+                       get message() {
+                         if (this.total < 5000) return 'До аксессуара в подарок';
+                         if (this.total < 8000) return 'Доступен аксессуар на выбор: расчёска, резинка или крабик';
+                         if (this.total < 12000) return 'Доступна сыворотка для ресниц и бровей';
+                         return 'Ваш подарок — бальзам-маска для волос';
+                       },
+
+                       get targetText() {
+                         if (this.total < 5000) return 'До аксессуара: ' + this.left.toLocaleString('ru-RU') + ' ₽';
+                         if (this.total < 8000) return 'До сыворотки для ресниц и бровей: ' + this.left.toLocaleString('ru-RU') + ' ₽';
+                         if (this.total < 12000) return 'До бальзама-маски для волос: ' + this.left.toLocaleString('ru-RU') + ' ₽';
+                         return 'Максимальный подарок доступен';
+                       }
+                     }">
+                  <div class="gift-widget__header">Подарок к вашему заказу <span>14 - 16 декабря</span></div>
+
+                  <div class="gift-widget__currentsumm" x-text="total.toLocaleString('ru-RU') + ' ₽'"></div>
+                  <div class="gift-widget__progress">
+                    <progress
+                      class="gift-widget__progress-bar"
+                      max="5000"
+                      value="0"
+                      :max="target"
+                      :value="value"
+                    >
+                    </progress>
+                    <div class="gift-widget__progress-labels">
+                      <span x-text="total.toLocaleString('ru-RU') + ' ₽'"></span>
+                      <span x-text="left.toLocaleString('ru-RU') + ' ₽'"></span>
+                    </div>
+                  </div>
+
+                  <p class="gift-widget__message" x-text="message"></p>
+                  <p class="gift-widget__note">Один подарок — по сумме заказа после скидок</p>
+                </div>
+              </template>
+
               <div class="products-cart__summ summ-cart">
                 <div class="summ-cart__row">
                   <div class="summ-cart__key">ИТОГО</div>

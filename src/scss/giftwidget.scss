@@ -1,0 +1,73 @@
+.gift-widget {
+    border: 2px solid #CCC4C1;
+    border-radius: .5rem;
+    padding: .75rem 1.375rem;
+    background-color: #F8F3ED;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        font-size: .875rem;
+        line-height: 1.1;
+        margin-bottom: .725rem;
+    }
+
+    &__currentsumm {
+        font-size: 1.75rem;
+        font-weight: bold;
+    }
+    
+    &__message {
+        margin-top: .5rem;
+        margin-bottom: 0;
+    }
+
+    &__note {
+        margin-top: .5rem;
+        margin-bottom: 0;
+        font-size: .75rem;
+        line-height: 1.35;
+        color: $muted;
+    }
+
+    &__progress {
+        margin-top: 6px;
+
+        &-labels {
+            margin-top: .25rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: .875rem;
+            line-height: 1.4;
+        }
+
+        &-bar {
+            display: block;
+            width: 100%;
+            height: .725rem;
+            border: 0;
+            border-radius: 100px;
+            overflow: hidden;
+            background: rgba($accent, 0.15);
+            appearance: none;
+
+            // Chrome / Safari / Edge
+            &::-webkit-progress-bar {
+                background: rgba($accent, 0.15);
+                border-radius: inherit;
+            }
+
+            &::-webkit-progress-value {
+                background: $accent;
+                border-radius: inherit;
+                transition: width 0.3s ease;
+            }
+
+            // Firefox
+            &::-moz-progress-bar {
+                background: $accent;
+                border-radius: inherit;
+            }
+        }
+    }
+}

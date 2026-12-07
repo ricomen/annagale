@@ -4,6 +4,7 @@ import { mhzModules } from "./modules.js";
 import { gotoBlock } from "./scroll/gotoblock.js";
 import { CHECKOUT_BASE_URL, ENDPOINTS } from "./constants.js";
 import { applyCouponState, getPromoParts, setPromoWidgetsError } from "./coupon.js";
+import { setCart } from "../alpine/index.js";
 
 const OFORMIT_FLAG_KEY = 'isOformitClicked';
 const OFORMIT_FLAG_TTL = 10 * 60 * 1000; // 10 минут
@@ -447,6 +448,7 @@ export class MhzCart {
       .then(res => this.cartJson = res)
       .catch(err=> console.error(err));
       if (this.cartJson&&this.cartJson.products) {
+        setCart(this.cartJson);
         this.cartRender();
         return true;
       } else {

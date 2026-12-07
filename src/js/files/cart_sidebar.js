@@ -1,5 +1,6 @@
 import { CHECKOUT_BASE_URL, ENDPOINTS, ROUTE_BASE } from "./constants.js";
 import { applyCouponState, getPromoParts, setPromoWidgetsError } from "./coupon.js";
+import { setCart } from "../alpine/index.js";
 
 export class MhzCartSidebar {
   cartJson = {};
@@ -63,6 +64,7 @@ export class MhzCartSidebar {
       .then(res => res.json())
       .then(res => {
         this.cartJson = res;
+        setCart(res);
         this.renderCart();
       })
       .catch(err => console.error(err));
