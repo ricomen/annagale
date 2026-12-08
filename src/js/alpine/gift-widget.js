@@ -45,6 +45,7 @@ export default function giftWidget() {
 
     /* Ближайший недостигнутый уровень; null — все подарки уже доступны */
     get next() {
+      console.log('reached', TIERS.find((tier) => this.total < tier.threshold) ?? null)
       return TIERS.find((tier) => this.total < tier.threshold) ?? null;
     },
 

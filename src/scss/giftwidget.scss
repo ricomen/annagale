@@ -2,27 +2,48 @@
     &:not(.gift-widget--compact) {
         border: 2px solid $accent;
         border-radius: .5rem;
-        padding: .75rem 1.375rem;
+        padding: .75rem 1.25rem;
         // background-color: #F8F3ED;
     }
 
     &__header {
         // display: flex;
         // justify-content: space-between;
-        font-size: .875rem;
+        font-size: 1rem;
         line-height: 1.1;
+        font-weight: 500;
+        margin: 0;
         margin-bottom: .725rem;
     }
 
     &__currentsumm {
         font-size: 1.75rem;
         font-weight: bold;
+        margin: 0;
     }
     
     &__message {
         margin-top: .5rem;
         margin-bottom: 0;
         font-size: .875rem;
+    }
+
+    &__dates {
+        white-space: nowrap;
+        font-size: .825rem;
+    }
+
+    &__divider {
+        margin: .725rem 0;
+        border: 0;
+        border-top: 1px solid $accent;
+    }
+
+    &__list-title {
+        margin: 0 0 .25rem;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.35;
     }
 
     &__note {
@@ -71,6 +92,12 @@
                 background: $accent;
                 border-radius: inherit;
             }
+        }
+    }
+    .gift-list {
+        font-size: .825rem;
+        li {
+            margin: .285rem 0;
         }
     }
 }
