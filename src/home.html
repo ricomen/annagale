@@ -729,30 +729,7 @@
                 </div>
               </div>
 
-              <template x-if="$store.cart.total > 0">
-                <div x-cloak class="gift-widget" x-data="giftWidget">
-                  <div class="gift-widget__header">Подарок к вашему заказу <span>14 - 16 декабря</span></div>
-
-                  <div class="gift-widget__currentsumm" x-text="totalText"></div>
-                  <div class="gift-widget__progress">
-                    <progress
-                      class="gift-widget__progress-bar"
-                      max="5000"
-                      value="0"
-                      :max="target"
-                      :value="value"
-                    >
-                    </progress>
-                    <div class="gift-widget__progress-labels">
-                      <span x-text="totalText"></span>
-                      <span x-text="leftText"></span>
-                    </div>
-                  </div>
-
-                  <p class="gift-widget__message" x-text="message"></p>
-                  <p class="gift-widget__note">Один подарок — по сумме заказа после скидок</p>
-                </div>
-              </template>
+              @@include('html/_gift-widget.htm',{})
 
               <div class="products-cart__summ summ-cart">
                 <div class="summ-cart__row">
