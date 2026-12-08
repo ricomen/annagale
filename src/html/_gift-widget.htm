@@ -1,6 +1,6 @@
 <template x-if="$store.cart.total > 0">
   <div x-cloak class="gift-widget" x-data="giftWidget">
-    <div class="gift-widget__header">Подарок к вашему заказу <span>14 - 16 декабря</span></div>
+    <div class="gift-widget__header">Ваши новогодние подарки <nobr class="">14 - 17 декабря включительно</nobr></div>
 
     <div class="gift-widget__currentsumm" x-text="totalText"></div>
     <div class="gift-widget__progress">
@@ -14,7 +14,7 @@
       </progress>
       <div class="gift-widget__progress-labels">
         <span x-text="totalText"></span>
-        <span x-text="leftText"></span>
+        <span x-text="thresholdText"></span>
       </div>
     </div>
 

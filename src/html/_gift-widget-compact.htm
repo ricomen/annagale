@@ -1,0 +1,18 @@
+<template x-if="$store.cart.total > 0">
+  <div x-cloak class="gift-widget gift-widget--compact" x-data="giftWidget">
+    <div class="gift-widget__header">До <span x-text="targetText"></span></div>
+
+    <div class="gift-widget__progress">
+      <progress
+        class="gift-widget__progress-bar"
+        max="5000"
+        value="0"
+        :max="target"
+        :value="value"
+      >
+      </progress>
+    </div>
+
+    <p class="gift-widget__message" x-show="hasReached">Вам доступен: <span x-text="message"></span></p>
+  </div>
+</template>

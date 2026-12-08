@@ -15,18 +15,18 @@ import Alpine from "alpinejs";
 const TIERS = [
   {
     threshold: 5000,
-    of: "аксессуара",
-    reached: "Доступен аксессуар на выбор: расчёска, резинка или крабик",
+    of: "аксессуара в подарок",
+    reached: "аксессуар на выбор",
   },
   {
     threshold: 8000,
     of: "сыворотки для ресниц и бровей",
-    reached: "Доступна сыворотка для ресниц и бровей",
+    reached: "сыворотка для ресниц и бровей",
   },
   {
     threshold: 12000,
     of: "бальзама-маски для волос",
-    reached: "Ваш подарок — бальзам-маска для волос",
+    reached: "бальзам-маска для волос",
   },
 ];
 
@@ -34,7 +34,7 @@ const LAST_TIER = TIERS[TIERS.length - 1];
 
 /* 5 280 → «5 280 ₽» */
 function money(value) {
-  return `${value.toLocaleString("ru-RU")} ₽`;
+  return `${value.toLocaleString("ru-RU")} руб`;
 }
 
 export default function giftWidget() {
@@ -63,12 +63,23 @@ export default function giftWidget() {
       return Math.max(0, this.target - this.total);
     },
 
+
     get totalText() {
       return money(this.total);
     },
 
     get leftText() {
       return money(this.left);
+    },
+
+    /* Подпись справа от полосы: порог ближайшего подарка (правый край шкалы) */
+    get thresholdText() {
+      return money(this.target);
+    },
+
+    /* Достигнут ли хотя бы первый уровень (есть что показать в «Вам доступен») */
+    get hasReached() {
+      return this.total >= TIERS[0].threshold;
     },
 
     /* Сообщение о достигнутом уровне */
@@ -80,7 +91,7 @@ export default function giftWidget() {
     /* Подпись справа от полосы */
     get targetText() {
       return this.next
-        ? `До ${this.next.of}: ${money(this.left)}`
+        ? `${this.next.of} осталось: ${money(this.left)}`
         : "Максимальный подарок доступен";
     },
   };
