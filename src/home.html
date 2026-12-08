@@ -730,43 +730,10 @@
               </div>
 
               <template x-if="$store.cart.total > 0">
-                <div x-cloak class="gift-widget"
-                     x-data="{
-                       get total() {
-                         return this.$store.cart.total;
-                       },
-
-                       get target() {
-                         if (this.total < 5000) return 5000;
-                         if (this.total < 8000) return 8000;
-                         return 12000;
-                       },
-
-                       get value() {
-                         return Math.min(this.total, this.target);
-                       },
-
-                       get left() {
-                         return Math.max(0, this.target - this.total);
-                       },
-
-                       get message() {
-                         if (this.total < 5000) return 'До аксессуара в подарок';
-                         if (this.total < 8000) return 'Доступен аксессуар на выбор: расчёска, резинка или крабик';
-                         if (this.total < 12000) return 'Доступна сыворотка для ресниц и бровей';
-                         return 'Ваш подарок — бальзам-маска для волос';
-                       },
-
-                       get targetText() {
-                         if (this.total < 5000) return 'До аксессуара: ' + this.left.toLocaleString('ru-RU') + ' ₽';
-                         if (this.total < 8000) return 'До сыворотки для ресниц и бровей: ' + this.left.toLocaleString('ru-RU') + ' ₽';
-                         if (this.total < 12000) return 'До бальзама-маски для волос: ' + this.left.toLocaleString('ru-RU') + ' ₽';
-                         return 'Максимальный подарок доступен';
-                       }
-                     }">
+                <div x-cloak class="gift-widget" x-data="giftWidget">
                   <div class="gift-widget__header">Подарок к вашему заказу <span>14 - 16 декабря</span></div>
 
-                  <div class="gift-widget__currentsumm" x-text="total.toLocaleString('ru-RU') + ' ₽'"></div>
+                  <div class="gift-widget__currentsumm" x-text="totalText"></div>
                   <div class="gift-widget__progress">
                     <progress
                       class="gift-widget__progress-bar"
@@ -777,8 +744,8 @@
                     >
                     </progress>
                     <div class="gift-widget__progress-labels">
-                      <span x-text="total.toLocaleString('ru-RU') + ' ₽'"></span>
-                      <span x-text="left.toLocaleString('ru-RU') + ' ₽'"></span>
+                      <span x-text="totalText"></span>
+                      <span x-text="leftText"></span>
                     </div>
                   </div>
 

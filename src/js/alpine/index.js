@@ -1,7 +1,8 @@
 import Alpine from "alpinejs";
+import { registerGiftWidget } from "./gift-widget.js";
 
 /*
-  Alpine.js — слой для «оживления» серверной разметки.
+  Alpine.js
   Монтирование не нужно: директивы x-data / x-show / x-for / x-model
   пишутся прямо в HTML/Twig. Запуск — из src/js/app.js (startAlpine),
   после ванильных модулей, чтобы директивы инициализировались
@@ -10,7 +11,7 @@ import Alpine from "alpinejs";
   Документация: https://alpinejs.dev
 */
 
-// Удобно для отладки из консоли и для сторонних скриптов
+// Для отладки из консоли и для сторонних скриптов
 window.Alpine = Alpine;
 
 /*
@@ -30,11 +31,6 @@ Alpine.store("cart", {
     return Boolean(this.json);
   },
 
-  /*
-    «Итого» числом. Сервер отдаёт только отформатированную строку
-    в totals.total.text, поэтому здесь она приводится к числу один раз,
-    а не в каждом виджете.
-  */
   get total() {
     const text = this.json?.totals?.total?.text ?? "";
     return Number(String(text).replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
@@ -45,6 +41,9 @@ Alpine.store("cart", {
     return Math.max(0, threshold - this.total);
   },
 });
+
+/* Виджеты подарков в корзине */
+registerGiftWidget();
 
 /* Обновить состояние корзины во всех Alpine-виджетах */
 export function setCart(json) {
