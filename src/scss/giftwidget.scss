@@ -4,16 +4,21 @@
         border-radius: .5rem;
         padding: .75rem 1.25rem;
         // background-color: #F8F3ED;
+        
+        .gift-widget__header {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+            margin-bottom: .725rem;
+        }
     }
-
+    
     &__header {
         // display: flex;
         // justify-content: space-between;
-        font-size: 1rem;
+        font-size: 0.875rem;
         line-height: 1.1;
-        font-weight: 500;
-        margin: 0;
-        margin-bottom: .725rem;
+        font-weight: 300;
     }
 
     &__currentsumm {
@@ -99,5 +104,20 @@
         li {
             margin: .285rem 0;
         }
+    }
+    &--compact{
+        .gift-widget__header {
+            display: flex;
+            justify-content: space-between;
+        }
+        .gift-widget__message {
+            margin-top: .25rem;
+            font-size: 0.875rem;
+            font-weight: 300;
+        }
+        .gift-widget__progress-bar {
+            height: .5rem;
+        }
+
     }
 }

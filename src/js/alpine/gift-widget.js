@@ -30,6 +30,26 @@ const TIERS = [
   },
 ];
 
+
+/*
+  Акция: 14–17 декабря включительно по Москве.
+  МСК = UTC+3 без перехода на летнее время, поэтому offset фиксированный:
+  границы считаем в UTC и сдвигаем, иначе у клиента в другом поясе
+  акция начнётся/закончится в его локальную полночь.
+  После удалить
+*/
+const MSK_OFFSET = 3 * 60 * 60 * 1000;
+
+export function isInGiftPeriod() {
+  const now = Date.now();
+  const year = new Date(now + MSK_OFFSET).getUTCFullYear();
+
+  const start = Date.UTC(year, 11, 8, 0, 0, 0, 0) - MSK_OFFSET;        // 14 декабря, 00:00 МСК
+  const end = Date.UTC(year, 11, 17, 23, 59, 59, 999) - MSK_OFFSET;     // 17 декабря, 23:59:59.999 МСК
+
+  return now >= start && now <= end;
+}
+
 const LAST_TIER = TIERS[TIERS.length - 1];
 
 /* 5 280 → «5 280 ₽» */
@@ -45,7 +65,6 @@ export default function giftWidget() {
 
     /* Ближайший недостигнутый уровень; null — все подарки уже доступны */
     get next() {
-      console.log('reached', TIERS.find((tier) => this.total < tier.threshold) ?? null)
       return TIERS.find((tier) => this.total < tier.threshold) ?? null;
     },
 
@@ -89,10 +108,10 @@ export default function giftWidget() {
       return reached ? reached.reached : `До ${TIERS[0].of} в подарок`;
     },
 
-    /* Подпись справа от полосы */
+
     get targetText() {
       return this.next
-        ? `${this.next.of} осталось: ${money(this.left)}`
+        ? `До ${this.next.of} осталось: <span style="font-weight: 500;">${money(this.left)}</span>`
         : "Максимальный подарок доступен";
     },
   };

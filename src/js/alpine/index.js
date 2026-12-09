@@ -1,5 +1,5 @@
 import Alpine from "alpinejs";
-import { registerGiftWidget } from "./gift-widget.js";
+import { isInGiftPeriod, registerGiftWidget } from "./gift-widget.js";
 
 /*
   Alpine.js
@@ -13,6 +13,11 @@ import { registerGiftWidget } from "./gift-widget.js";
 
 // Для отладки из консоли и для сторонних скриптов
 window.Alpine = Alpine;
+
+/*
+ Удалить после акции 14.12.2026-17.12.2026
+*/
+window.isInGiftPeriod = isInGiftPeriod;
 
 /*
   Общее состояние корзины.

@@ -9,7 +9,7 @@
       @@include('html/_header.htm',{})
       <div class="mhz-cart__backdrop" data-sidecart-close></div>
       <div class="mhz-cart_sidebar">
-        <div class="mhz-cart__products products-cart">
+        <div class="mhz-cart__products products-cart" x-data>
           <div class="products-cart__top">
             <svg width="59" height="59" viewBox="0 0 59 59" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="29.5" cy="29.5" r="29.5" fill="#556037" fill-opacity="0.26" />
@@ -164,10 +164,7 @@
               </div>
             </div>
             @@include('html/_promo-cart.htm',{})
-            <div> 1
-              <div>Подарок к вашему заказу</div>
-               До аксессуара в подарок, осталось: 0
-            </div>
+            @@include('html/_gift-widget-compact.htm',{})
             <div class="products-cart__summ summ-cart">
               <div class="summ-cart__row">
                 <div class="summ-cart__key">ИТОГО</div>
@@ -730,16 +727,17 @@
               </div>
 
               @@include('html/_gift-widget.htm',{})
-              @@include('html/_gift-widget-compact.htm',{})
-
+              
               <div class="products-cart__summ summ-cart">
                 <div class="summ-cart__row">
                   <div class="summ-cart__key">ИТОГО</div>
                   <div class="summ-cart__value">
                     <!-- <span>цена без скидки на случай промокода</span>  -->
-                    7 270 ₽</div>
+                    7 270 ₽
+                  </div>
                 </div>
               </div>
+                @@include('html/_gift-widget-compact.htm',{})
             </div>
           </div>
         </div>
