@@ -40,11 +40,27 @@ const TIERS = [
 */
 const MSK_OFFSET = 3 * 60 * 60 * 1000;
 
+/*
+  Ручное переключение для проверки вёрстки вне дат акции:
+    ?test=true  (или ?test, ?test=1) — показать виджеты;
+    ?test=false (или ?test=0)       — скрыть;
+    без параметра                   — реальные даты.
+  Возвращает null, если параметра нет.
+*/
+function testOverride() {
+  const value = new URLSearchParams(window.location.search).get("test");
+  if (value === null) return null;
+  return !/^(false|0|no|off)$/i.test(value.trim());
+}
+
 export function isInGiftPeriod() {
+  const forced = testOverride();
+  if (forced !== null) return forced;
+
   const now = Date.now();
   const year = new Date(now + MSK_OFFSET).getUTCFullYear();
 
-  const start = Date.UTC(year, 11, 8, 0, 0, 0, 0) - MSK_OFFSET;        // 14 декабря, 00:00 МСК
+  const start = Date.UTC(year, 11, 14, 0, 0, 0, 0) - MSK_OFFSET;        // 14 декабря, 00:00 МСК
   const end = Date.UTC(year, 11, 17, 23, 59, 59, 999) - MSK_OFFSET;     // 17 декабря, 23:59:59.999 МСК
 
   return now >= start && now <= end;

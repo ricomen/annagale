@@ -19,7 +19,7 @@
         :aria-valuetext="`${totalText} из ${thresholdText}`"
       ></progress>
       <div class="gift-widget__progress-labels" aria-hidden="true">
-        <span x-text="totalText"></span>
+        <span x-text="total < target ? totalText: ''"></span>
         <span x-text="thresholdText"></span>
       </div>
     </div>

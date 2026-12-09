@@ -1,6 +1,7 @@
 import { CHECKOUT_BASE_URL, ENDPOINTS, ROUTE_BASE } from "./constants.js";
 import { applyCouponState, getPromoParts, setPromoWidgetsError } from "./coupon.js";
 import { setCart } from "../alpine/index.js";
+import { isInGiftPeriod } from "../alpine/gift-widget.js";
 
 export class MhzCartSidebar {
   cartJson = {};
@@ -165,7 +166,8 @@ export class MhzCartSidebar {
       `;
 
       let price = parseInt(cartTotals.total.text.replaceAll(' ', ''));
-      if (toFreeShipping > 0 && price < toFreeShipping && coupunFreeShipping != 1) {
+      // На время акции подарков строку про бесплатную доставку не показываем
+      if (!isInGiftPeriod() && toFreeShipping > 0 && price < toFreeShipping && coupunFreeShipping != 1) {
         let leftToFreeShipping = toFreeShipping - price;
         // ${leftToFreeShipping.toLocaleString()}  ₽
         str += `

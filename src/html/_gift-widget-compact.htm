@@ -1,5 +1,5 @@
 <template x-if="$store.cart.total > 0 && isInGiftPeriod">
-  <div x-cloak class="gift-widget gift-widget--compact" x-data="giftWidget">
+  <section x-cloak class="gift-widget gift-widget--compact" x-data="giftWidget">
     <div class="gift-widget__header" x-html="targetText"></div>
 
     <div class="gift-widget__progress">
@@ -14,5 +14,5 @@
     </div>
 
     <p class="gift-widget__message" x-show="hasReached">Вам доступен <span x-text="message"></span></p>
-  </div>
+  </section>
 </template>

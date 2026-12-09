@@ -5,6 +5,7 @@ import { gotoBlock } from "./scroll/gotoblock.js";
 import { CHECKOUT_BASE_URL, ENDPOINTS } from "./constants.js";
 import { applyCouponState, getPromoParts, setPromoWidgetsError } from "./coupon.js";
 import { setCart } from "../alpine/index.js";
+import { isInGiftPeriod } from "../alpine/gift-widget.js";
 
 const OFORMIT_FLAG_KEY = 'isOformitClicked';
 const OFORMIT_FLAG_TTL = 10 * 60 * 1000; // 10 минут
@@ -582,7 +583,8 @@ export class MhzCart {
       let shippingCondition = coupunFreeShipping != 1;
       const cartTotal = parseInt(total.text.replaceAll(' ', ''));
 
-      if (toFreeShipping > 0 && cartTotal < toFreeShipping && condition && shippingCondition) {
+      // На время акции подарков строку про бесплатную доставку не показываем
+      if (!isInGiftPeriod() && toFreeShipping > 0 && cartTotal < toFreeShipping && condition && shippingCondition) {
         let ostalos = toFreeShipping - cartTotal;
         str += `
         <div class="summ-cart__row summ-cart__row_small">
