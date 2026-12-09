@@ -8,18 +8,21 @@
         .gift-widget__header {
             font-size: 1rem;
             font-weight: 500;
-            margin: 0;
-            margin-bottom: .725rem;
         }
     }
     
     &__header {
-        // display: flex;
-        // justify-content: space-between;
-        font-size: 0.875rem;
-        line-height: 1.1;
-        font-weight: 300;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        &-title {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.1;
+            font-weight: 500;
+        }
     }
+
 
     &__currentsumm {
         font-size: 1.75rem;
@@ -68,6 +71,7 @@
             justify-content: space-between;
             font-size: .875rem;
             line-height: 1.4;
+            font-weight: 500;
         }
 
         &-bar {

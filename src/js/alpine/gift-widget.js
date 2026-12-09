@@ -127,7 +127,7 @@ export default function giftWidget() {
 
     get targetText() {
       return this.next
-        ? `До ${this.next.of} осталось: <span style="font-weight: 500;">${money(this.left)}</span>`
+        ? `До ${this.next.of} осталось:<br /> <span style="display: inline-block; padding-top: .25rem; font-weight: 700; font-size: 1.4rem">${money(this.left)}</span>`
         : "Максимальный подарок доступен";
     },
   };
