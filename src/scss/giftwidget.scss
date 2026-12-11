@@ -1,16 +1,9 @@
 .gift-widget {
-    &:not(.gift-widget--compact) {
-        border: 2px solid $accent;
-        border-radius: .5rem;
-        padding: .75rem 1.25rem;
-        // background-color: #F8F3ED;
-        
-        .gift-widget__header {
-            font-size: 1rem;
-            font-weight: 500;
-        }
-    }
-    
+    border: 2px solid $accent;
+    border-radius: .5rem;
+    padding: .75rem 1.25rem;
+    // background-color: #F8F3ED;
+
     &__header {
         display: flex;
         align-items: center;
@@ -108,20 +101,5 @@
         li {
             margin: .285rem 0;
         }
-    }
-    &--compact{
-        .gift-widget__header {
-            display: flex;
-            justify-content: space-between;
-        }
-        .gift-widget__message {
-            margin-top: .25rem;
-            font-size: 0.875rem;
-            font-weight: 300;
-        }
-        .gift-widget__progress-bar {
-            height: .5rem;
-        }
-
     }
 }
