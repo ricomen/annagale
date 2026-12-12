@@ -8,8 +8,7 @@
     </div>
 
     <div class="gift-widget__message" x-show="next">Добавьте товаров на <span x-text="left"></span> руб и получите <span x-text="next?.received"></span> в подарок.</div>
-
-    <!-- <p class="gift-widget__currentsumm" x-text="totalText"></p> -->
+    <div class="gift-widget__message" x-show="total >= target" x-html="targetText"></div>
     <div class="gift-widget__progress">
       <progress
         class="gift-widget__progress-bar"
