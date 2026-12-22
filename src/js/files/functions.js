@@ -290,6 +290,7 @@ export function tabs() {
       tabsBlock.classList.add('_tab-init');
       tabsBlock.setAttribute('data-tabs-index', index);
       tabsBlock.addEventListener("click", setTabsAction);
+      tabsBlock.addEventListener("change", setTabsAction);
       initTabs(tabsBlock);
 		});
 
@@ -405,7 +406,7 @@ export function tabs() {
 				tabTitle.classList.add('_tab-active');
 				setTabsStatus(tabsBlock);
 			}
-      if (tabTitle.tagName !== 'DIV') e.preventDefault();
+      if (tabTitle.tagName !== 'DIV' && tabTitle.tagName !== 'LABEL') e.preventDefault();
 		}
 	}
 }

@@ -295,16 +295,16 @@
               </div>
               <div class="delivery-cart__body">
                 <div data-tabs data-tabs-animate="500" class="delivery-cart__tabs tabs-deliveryCart">
-                  <nav data-tabs-titles class="tabs-deliveryCart__navigation">
-                    <div class="tabs-deliveryCart__title _tab-active">
+                  <div data-tabs-titles role="radiogroup" aria-label="Регион доставки" class="tabs-deliveryCart__navigation">
+                    <label class="tabs-deliveryCart__title _tab-active">
                       <input type="radio" name="tabs-deliveryCart__radio" id="tabs-deliveryCart__radio_1" class="tabs-deliveryCart__radio" checked value="РФ и СНГ" data-name="delivery_where">
                       <span>РФ и СНГ</span>
-                    </div>
-                    <div class="tabs-deliveryCart__title">
+                    </label>
+                    <label class="tabs-deliveryCart__title">
                       <input type="radio" name="tabs-deliveryCart__radio" id="tabs-deliveryCart__radio_2" class="tabs-deliveryCart__radio" value="МЕЖДУНАРОДНАЯ ДОСТАВКА" data-name="delivery_where">
                       <span>МЕЖДУНАРОДНАЯ ДОСТАВКА</span>
-                    </div>
-                  </nav>
+                    </label>
+                  </div>
                   <div data-tabs-body class="tabs-deliveryCart__content">
                     <div class="tabs-deliveryCart__body">
                       <div class="tabs-deliveryCart__form form-deliveryCart">
@@ -342,32 +342,32 @@
                         </div>
                       </div>
                       <div data-tabs data-tabs-animate="500" class="tabs-deliveryCart__variants variants-deliveryCart">
-                        <nav data-tabs-titles class="variants-deliveryCart__navigation">
-                          <div class="variants-deliveryCart__title _tab-active">
+                        <div data-tabs-titles role="radiogroup" aria-label="Способ доставки" class="variants-deliveryCart__navigation">
+                          <label class="variants-deliveryCart__title _tab-active">
                             <input type="radio" name="delivery_method" class="variants-deliveryCart__radio" checked data-name="delivery_method" value="Курьерская служба">
-                            <div class="variants-deliveryCart__label">
+                            <span class="variants-deliveryCart__label">
                               <b>Курьерская служба</b>
                               <span>5-7 рабочих дней</span>
                               <span>500 ₽</span>
-                            </div>
-                          </div>
-                          <div class="variants-deliveryCart__title">
+                            </span>
+                          </label>
+                          <label class="variants-deliveryCart__title">
                             <input type="radio" name="delivery_method" class="variants-deliveryCart__radio" data-name="delivery_method" value="Почта России">
-                            <div class="variants-deliveryCart__label">
+                            <span class="variants-deliveryCart__label">
                               <b>Почта России</b>
                               <span>4-7 рабочих дней</span>
                               <span>400 ₽</span>
-                            </div>
-                          </div>
-                          <div class="variants-deliveryCart__title" data-popup="#pvzPopup">
+                            </span>
+                          </label>
+                          <label class="variants-deliveryCart__title" data-popup="#pvzPopup">
                             <input type="radio" name="delivery_method" class="variants-deliveryCart__radio" data-name="delivery_method" value="Пункты выдачи заказов" data-pvz>
-                            <div class="variants-deliveryCart__label">
+                            <span class="variants-deliveryCart__label">
                               <b>Пункты выдачи заказов</b>
                               <span>5-6 рабочих дней</span>
                               <span>450 ₽</span>
-                            </div>
-                          </div>
-                        </nav>
+                            </span>
+                          </label>
+                        </div>
                         <div data-tabs-body class="variants-deliveryCart__content">
                           <div class="variants-deliveryCart__body" hidden>
                             <div class="tabs-deliveryCart__form form-deliveryCart">
