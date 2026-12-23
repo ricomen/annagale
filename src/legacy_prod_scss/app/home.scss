@@ -84,7 +84,7 @@
     }
   }
   &__title {
-    font-family: 'Georgia', sans-serif;
+    font-family: 'Georgia', 'Open Sans', sans-serif;
     font-weight: 400;
     font-size: 32px;
     line-height: 42px;
@@ -121,7 +121,7 @@
   }
   &__pic {
     @include response(1439px){
-      max-width: 338px;
+      // max-width: 338px;
       width: 100%;
     }
     @include response(767px) {
@@ -131,7 +131,7 @@
       img{
         margin: 0 auto 0;
         display: block;
-        max-height: 280px;
+        // max-height: 280px;
         width: auto;
       }
     }
@@ -355,9 +355,9 @@
     @include response(1249px) {
       padding: 45px;
     }
-    @include response(479px) {
-      padding: 45px 15px 45px 45px;
-    }
+    // @include response(479px) {
+    //   padding: 45px 15px 45px 45px;
+    // }
     @include response(359px) {
       padding: 35px 15px;
     }
@@ -419,7 +419,7 @@
 .scroll-block {
   margin-bottom: 25px;
   &__title {
-    font-family: 'Georgia', sans-serif;
+    font-family: 'Georgia', 'Open Sans', sans-serif;
     font-size: 32px;
     line-height: 42px;
     font-weight: 400;
@@ -440,7 +440,7 @@
     line-height: 22px;
     color: $tundora;
     text-align: left;
-    max-height: 160px;
+    // max-height: 160px;
     p {
       margin: 0 0 15px;
       &:last-child {
@@ -519,7 +519,7 @@
       &[href*="viber"]{
         background: #8f5db7;
       }
-      &[href*="tg:"]{
+      &[href*="t.me"]{
         background: #0088CC;
       }
       @include hover() {

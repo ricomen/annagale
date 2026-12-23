@@ -389,7 +389,7 @@
     }
   }
   &__title {
-    font-family: 'Georgia', sans-serif;
+    font-family: 'Georgia', 'Open Sans', sans-serif;
     font-weight: normal;
     font-size: 24px;
     line-height: 30px;
@@ -443,7 +443,7 @@
       }
     }
     > p {
-      margin: 0 0 15px;
+      margin: 0 0 5px;
       &:last-child {
         margin: 0;
       }
@@ -580,15 +580,12 @@
   &__outer {
     background-color: $white;
     padding: 38px 48px;
-    max-height: 266px;
+    // max-height: 266px;
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    @include response(1023px) {
-      max-height: none;
-    }
     @include response(767px) {
       padding: 35px 25px;
     }
@@ -610,7 +607,7 @@
     font-weight: normal;
     font-size: 24px;
     line-height: 32px;
-    font-family: 'Georgia', sans-serif;
+    font-family: 'Georgia', 'Open Sans', sans-serif;
     color: $gray;
     margin-bottom: 17px;
     text-align: left;
@@ -620,7 +617,7 @@
     }
   }
   &__text {
-    max-height: 128px;
+    // max-height: 128px;
     height: 100%;
     width: 100%;
     text-align: left;
@@ -629,7 +626,7 @@
     min-height: 44px;
     color: $gray;
     p {
-      margin: 0 0 15px;
+      margin: 0 0 5px;
     }
   }
 }

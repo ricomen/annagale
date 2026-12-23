@@ -171,7 +171,7 @@ textarea {
 }
 // Slide count
 .slide-count {
-  font-family: 'Georgia', sans-serif;
+  font-family: 'Georgia', 'Open Sans', sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -198,7 +198,7 @@ textarea {
   font-size: 32px;
   line-height: 42px;
   color: $tundora;
-  font-family: 'Georgia', sans-serif;
+  font-family: 'Georgia', 'Open Sans', sans-serif;
   text-align: left;
   padding-right: 15px;
   @include response(767px) {
@@ -455,7 +455,7 @@ textarea {
   &::before {
     content: '';
     display: block;
-    font-family: 'Georgia', sans-serif;
+    font-family: 'Georgia', 'Open Sans', sans-serif;
     font-size: 10px;
     line-height: 13px;
     letter-spacing: 0.1em;

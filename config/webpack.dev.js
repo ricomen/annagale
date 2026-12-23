@@ -2,9 +2,7 @@ import fs from 'fs';
 import FileIncludeWebpackPlugin from 'file-include-webpack-plugin-replace';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import CopyPlugin from "copy-webpack-plugin";
-import CleanCSS from "clean-css";
-import * as sass from "sass";
-import { fileURLToPath } from 'url';
+import { LegacyCssPlugin } from './legacy-css.js';
 import { createCartMockMiddleware } from './webpack-mock.js';
 
 import * as path from 'path';
@@ -30,59 +28,6 @@ if (!pugPages.length) {
 			{ regex: 'NEW_PROJECT_NAME', to: rootFolder }
 		],
 	})];
-}
-
-// Собирает справочные SCSS прод-фронта (src/legacy_prod_scss/index.scss)
-// в dist/css/index.css и index.min.css в dev-режиме.
-class LegacyProdScssPlugin {
-	constructor() {
-		this.entry = path.resolve(srcFolder, "legacy_prod_scss", "index.scss");
-		this.loadPaths = [path.resolve(srcFolder, "legacy_prod_scss")];
-		this.dependencies = new Set([this.entry]);
-	}
-
-	apply(compiler) {
-		const { Compilation, sources } = compiler.webpack;
-
-		compiler.hooks.thisCompilation.tap("LegacyProdScssPlugin", (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: "LegacyProdScssPlugin",
-					stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
-				},
-				() => {
-					try {
-						const result = sass.compile(this.entry, {
-							loadPaths: this.loadPaths,
-							style: "expanded",
-							sourceMap: false,
-						});
-
-						this.dependencies = new Set([
-							this.entry,
-							...result.loadedUrls
-								.filter((url) => url.protocol === "file:")
-								.map((url) => fileURLToPath(url)),
-						]);
-
-						compilation.emitAsset("css/index.css", new sources.RawSource(result.css));
-						compilation.emitAsset(
-							"css/index.min.css",
-							new sources.RawSource(new CleanCSS({}).minify(result.css).styles)
-						);
-					} catch (error) {
-						compilation.errors.push(error);
-					}
-				}
-			);
-		});
-
-		compiler.hooks.afterCompile.tap("LegacyProdScssPlugin", (compilation) => {
-			for (const dependency of this.dependencies) {
-				compilation.fileDependencies.add(dependency);
-			}
-		});
-	}
 }
 
 const paths = {
@@ -189,7 +134,7 @@ const config = {
 	},
 	plugins: [
 		...htmlPages,
-		new LegacyProdScssPlugin(),
+		new LegacyCssPlugin("css/"),
 		...pugPages.map(pugPage => new HtmlWebpackPlugin({
 			minify: false,
 			template: `${srcFolder}/${pugPage}`,

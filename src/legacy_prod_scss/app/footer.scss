@@ -20,33 +20,33 @@
     justify-content: center;
     align-items: center;
     &:first-child {
-      @include response(1439px){
-        justify-content: flex-start;
-      }
+      // @include response(1439px){
+      //   justify-content: flex-start;
+      // }
       @include response(1023px){
         order: 1;
         max-width: 100%;
-        justify-content: center;
-        flex-direction: column-reverse;
-        margin-bottom: 15px;
+        // justify-content: center;
+        // flex-direction: column-reverse;
+        // margin-bottom: 15px;
       }
     }
     &:nth-child(2) {
-      max-width: 20%;
+      // max-width: 20%;
       @include response(1023px){
         order: 2;
         max-width: 100%;
-        margin-bottom: 15px;
+        // margin-bottom: 15px;
       }
     }
     &:last-child {
-      @include response(1439px){
-        justify-content: flex-end;
-      }
+      // @include response(1439px){
+      //   justify-content: flex-end;
+      // }
       @include response(1023px){
         order: 3;
         max-width: 100%;
-        justify-content: center;
+        // justify-content: center;
       }
     }
   }
@@ -56,7 +56,6 @@
   font-size: 12px;
   line-height: 18px;
   color: $d-gray;
-  margin-right: 23px;
   @include response(1023px){
     margin: 0;
     text-align: center;
@@ -64,9 +63,9 @@
 }
 
 .privacy-policy {
-  @include response(1023px){
-    margin-bottom: 12px;
-  }
+  // @include response(1023px){
+  //   margin-bottom: 12px;
+  // }
   &__link {
     font-size: 12px;
     line-height: 18px;
