@@ -2,6 +2,7 @@ import fs from 'fs';
 import FileIncludeWebpackPlugin from 'file-include-webpack-plugin-replace';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import CopyPlugin from "copy-webpack-plugin";
+import CleanCSS from "clean-css";
 import { createCartMockMiddleware } from './webpack-mock.js';
 
 import * as path from 'path';
@@ -27,6 +28,16 @@ if (!pugPages.length) {
 			{ regex: 'NEW_PROJECT_NAME', to: rootFolder }
 		],
 	})];
+}
+
+// Следим за легаси-CSS: он не импортируется в бандл, поэтому без явной
+// зависимости webpack не пересобирает CopyPlugin и index.min.css в dev
+class WatchLegacyCssPlugin {
+	apply(compiler) {
+		compiler.hooks.afterCompile.tap("WatchLegacyCssPlugin", (compilation) => {
+			compilation.fileDependencies.add(path.resolve(srcFolder, "index.css"));
+		});
+	}
 }
 
 const paths = {
@@ -75,7 +86,6 @@ const config = {
 			`${paths.src}/**/*.html`,
 			`${paths.src}/**/*.pug`,
 			`${paths.src}/**/*.htm`,
-			`${paths.src}/index.css`,
 			`${paths.src}/img/**/*.*`
 		],
 	},
@@ -134,6 +144,7 @@ const config = {
 	},
 	plugins: [
 		...htmlPages,
+		new WatchLegacyCssPlugin(),
 		...pugPages.map(pugPage => new HtmlWebpackPlugin({
 			minify: false,
 			template: `${srcFolder}/${pugPage}`,
@@ -146,6 +157,14 @@ const config = {
 					from: `${srcFolder}/index.css`, to: `css/index.css`,
 					noErrorOnMissing: true,
 					force: true
+				}, {
+					// легаси-CSS в минифицированном виде (в прод-сборке его делает gulp-задача css)
+					from: `${srcFolder}/index.css`, to: `css/index.min.css`,
+					noErrorOnMissing: true,
+					force: true,
+					transform(content) {
+						return new CleanCSS({}).minify(content.toString()).styles;
+					}
 				}, {
 					from: `${srcFolder}/img`, to: `img`,
 					noErrorOnMissing: true,

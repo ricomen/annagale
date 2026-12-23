@@ -357,25 +357,25 @@
 }
 
 .widget-elem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
   &__list {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0 -13px;
+    gap: 12px;
     @include response(1365px){
-      margin: 0 -10px;
+      gap: 10px
     }
   }
   &__items {
     cursor: pointer;
-    padding: 0 13px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    @include response(1365px){
-      padding: 0 10px;
-    }
     @include hover() {
       a, i {
         svg {

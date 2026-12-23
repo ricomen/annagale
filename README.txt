@@ -29,8 +29,10 @@ npm run build  # production-сборка в dist/ (папка в .gitignore)
 - `src/index.css` — легаси-CSS прод-фронта (на проде лежит в
   `/public_html/front/dist/css/index.css`, URL `/front/dist/css/index.css`;
   скопирован в репозиторий в `a7d2e99`). В webpack-бандл и SCSS не входит:
-  `CopyPlugin` копирует его как есть в `dist/css/index.css`. Подключается в
-  `src/html/_head.htm` после `css/style.min.css` и перекрывает часть его правил.
+  `CopyPlugin` копирует его как есть в `dist/css/index.css`, а gulp-задача
+  `css` (и `CopyPlugin` с transform в dev) дополнительно минифицирует его в
+  `dist/css/index.min.css` (clean-css). Подключается в `src/html/_head.htm`
+  после `css/style.min.css` и перекрывает часть его правил.
 - `config/webpack.dev.js`, `config/webpack.prod.js` — конфигурация webpack.
 - `config/webpack-mock.js` — dev-мок эндпоинтов OpenCart
   (`checkout/mhz966/*`, `checkout/cart/*`), данные из `src/files/mock/cart.json`.
