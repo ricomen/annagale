@@ -28,11 +28,11 @@ No lint, tests, or CI exist. Verification = `npm run build` completes without we
 ## Dead code / don't edit
 - `src/two_step.js` — legacy standalone jQuery checkout (routes `checkout/checkout_two_step/*`), not bundled. Live checkout logic: `src/js/files/cart_main.js`, `cart_sidebar.js`, `coupon.js` (routes `checkout/mhz966/*`).
 - `src/prod_backup/` — frozen copy of the old production OpenCart theme (Twig). Reference only.
-- `src/prod_backup/front_scss/` — справочные исходники SCSS прод-фронта, восстановленные из `sourcesContent` файла `index.css.map` (сборка от 30.10.2026). В сборке не участвуют, не импортируются из `src/scss/style.scss`. Подробности — в `src/prod_backup/front_scss/README.md`.
+- `src/legacy_prod_scss/` — справочные исходники SCSS прод-фронта, восстановленные из `sourcesContent` файла `index.css.map` (сборка от 30.10.2026). В `src/scss/style.scss` не импортируются; в dev-режиме `LegacyProdScssPlugin` (`config/webpack.dev.js`) собирает `index.scss` в `dist/css/index.css` и `index.min.css`. Подробности — в `src/legacy_prod_scss/README.md`.
 - `pvzwidget/` — third-party PVZ (CDEK delivery point) widget source/docs. The widget used by the site is `src/files/widjet.js`, loaded from `src/html/_head.htm`.
 - `src/componetns/sendmail/` — PHP/PHPMailer form-mail backend for PHP hosting (note the misspelled folder name `componetns`).
 
 ## Gotchas
 - `src/index.html` is just the template's root page linking to real pages via the dev server.
-- `src/index.css` is a prod-front CSS export with manual edits made directly in the repo (e.g. `.header__phone`, `.widget-elem*`); it is copied as-is, not built from `src/scss` or `src/prod_backup/front_scss` (the recovered prod SCSS reflects the 30.10.2026 state and lacks those later edits).
+- `src/index.css` is a prod-front CSS export with manual edits made directly in the repo (e.g. `.header__phone`, `.widget-elem*`); it is copied as-is, not built from `src/scss` or `src/legacy_prod_scss` (the recovered prod SCSS reflects the 30.10.2026 state and lacks those later edits).
 - `.gitignore` contains a literal `undefined` entry (template artifact) — harmless, don't "fix" it blindly.

@@ -1,6 +1,8 @@
 # Исходники SCSS прод-фронта (справочно)
 
-> **Пометка:** это восстановленная копия исходников прод-фронта (`annagale.ru/front`), она **не участвует в сборке** (`src/scss/style.scss` её не импортирует) и не должна редактироваться под текущие задачи — только как справка/исторический снимок.
+Путь: `src/legacy_prod_scss/`.
+
+> **Пометка:** это восстановленная копия исходников прод-фронта (`annagale.ru/front`). В `src/scss/style.scss` она не импортируется; в dev-режиме `config/webpack.dev.js` (`LegacyProdScssPlugin`) собирает точку входа `index.scss` в `dist/css/index.css` и `dist/css/index.min.css`.
 
 ## Откуда взято
 Распаковано из `sourcesContent` файла `index.css.map` (source map для прод-сборки `index.css` от 30.10.2026).
@@ -19,4 +21,5 @@
 
 ## Где актуальные стили проекта
 - Собираемый SCSS: `src/scss/style.scss` (+ `src/scss/*.scss`)
-- Легаси-CSS, который реально копируется в сборку: `src/index.css` (см. `CopyPlugin` в `config/webpack.dev.js` и `config/webpack.prod.js`)
+- Легаси-CSS для продакшн-сборки: `src/index.css` (копируется `CopyPlugin` в `config/webpack.prod.js`, минифицируется gulp-задачей `css`)
+- В dev-сборке `index.css` и `index.min.css` собираются из здешнего `index.scss`

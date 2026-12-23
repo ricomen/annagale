@@ -776,3 +776,59 @@
   background-color: rgba(0, 0, 0, 0.50);
   transform: translateX(0);
 }
+
+// Виджет в шапке ==============================================================================================================================================================================================================================================================================
+
+.widget-elem__items {
+  > a,
+  > button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    svg path {
+      transition: .3s ease-out;
+    }
+  }
+
+  > button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  > button:focus-visible,
+  > a:focus-visible,
+  .widget-elem__icon:focus-visible {
+    outline: 2px solid $apple;
+    outline-offset: 3px;
+  }
+
+  @media only screen and (min-width: 1025px) {
+    &:hover {
+      > a svg path,
+      > button svg path,
+      .widget-elem__icon svg path {
+        fill: $apple;
+      }
+    }
+  }
+}
+
+.widget-elem__icon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.widget-search {
+  .search__inp::-webkit-search-cancel-button {
+    display: none;
+  }
+}

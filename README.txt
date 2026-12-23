@@ -38,9 +38,12 @@ npm run build  # production-сборка в dist/ (папка в .gitignore)
   (`checkout/mhz966/*`, `checkout/cart/*`), данные из `src/files/mock/cart.json`.
 - `src/prod_backup/` — замороженная копия старой прод-темы OpenCart (Twig),
   только для справки.
-- `src/prod_backup/front_scss/` — восстановленные из `index.css.map`
-  исходники SCSS прод-фронта (сборка от 30.10.2026), в сборке не участвуют;
-  подробности — в `src/prod_backup/front_scss/README.md`.
+- `src/legacy_prod_scss/` — восстановленные из `index.css.map`
+  исходники SCSS прод-фронта (сборка от 30.10.2026). В dev-режиме
+  `LegacyProdScssPlugin` (`config/webpack.dev.js`) собирает `index.scss`
+  в `dist/css/index.css` и `index.min.css`; в прод-сборке по-прежнему
+  используется `src/index.css`. Подробности — в
+  `src/legacy_prod_scss/README.md`.
 - `src/two_step.js` — старый standalone-чекаут, не собирается.
 - `pvzwidget/` — исходники стороннего виджета ПВЗ; на сайте используется
   `src/files/widjet.js`.
