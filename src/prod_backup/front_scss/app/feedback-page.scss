@@ -1,0 +1,177 @@
+.reviews-block {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin: 0 -15px 30px;
+  @include response(1249px){
+    justify-content: center;
+  }
+  @include response(1023px){
+    margin: 0 -10px 20px;
+  }
+}
+.box-review {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  max-width: 270px;
+  width: 100%;
+  height: 270px;
+  cursor: pointer;
+  margin: 15px;
+  @include response(1023px){
+    margin: 10px;
+  }
+  &__holder {
+    background-color: $white;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    @include hover() {
+      .box-review__pic {
+        &::after {
+          opacity: 1;
+          visibility: visible;
+          z-index: 10;
+        }
+        &::before {
+          transform: translate(-50%, -50%);
+          opacity: 1;
+          visibility: visible;
+          z-index: 35;
+        }
+      }
+    }
+  }
+  &__pic {
+    position: relative;
+    display: block;
+    &::after {
+      content: '';
+      display: block;
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(0deg, rgba(91, 140, 50, 0.8), rgba(91, 140, 50, 0.8));
+      top: 0;
+      left: 0;
+      opacity: 0;
+      visibility: hidden;
+      z-index: -1;
+      transition: all .2s ease-out;
+    }
+    &::before {
+      content: '';
+      display: block;
+      background-image: url(../data/mark.svg);
+      background-repeat: no-repeat;
+      background-size: contain;
+      height: 36px;
+      width: 36px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45px);
+      transition: all .4s ease-out;
+      z-index: -1;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  &__info {
+    display: none;
+  }
+  &__link {
+    display: inline-block;
+    font-size: 14px;
+    line-height: 22px;
+    color: $apple;
+    transition: .3s ease-out;
+    border-bottom: 1px dashed $apple;
+    text-align: center;
+    @include response(479px){
+      font-size: 12px;
+      line-height: 18px;
+    }
+    &:visited {
+      color: $apple;
+    }
+    @include hover() {
+      border-bottom: 1px dashed transparent;
+    }
+  }
+}
+
+.base-feedback {
+  .fancybox-inner {
+    width: 586px;
+    height: 642px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 30px solid transparent;
+    background: #fbfbfb url(/data/frame-p.png);
+    background-size: auto;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    @include response(767px){
+      width: 100%;
+      height: 100%;
+      border: 15px solid transparent;
+    }
+    .fancybox-toolbar {
+      right: -15px;
+      top: -15px;
+      @include response(1023px){
+        right: -15px;
+        top: -15px;
+      }
+      @include response(767px){
+        right: 35px;
+        top: 35px;
+      }
+      @include response(479px){
+        right: 0;
+        top: 55px;
+      }
+      .fancybox-button--close {
+        height: 15px;
+        width: 15px;
+        padding: 0;
+        @include response(1023px){
+          height: 22px;
+          width: 22px;
+        }
+      }
+    }
+    .fancybox-stage {
+      background: transparent url(/data/frame.png);
+      background-size: contain;
+      background-position: center center;
+      background-repeat: no-repeat;
+      @include response(767px){
+        background-size: auto;
+      }
+      @include response(479px){
+        background-size: contain;
+      }
+    }
+    .fancybox-navigation {
+      @include response(767px){
+        width: 85%;
+        height: 56px;
+        position: absolute;
+        bottom: 12%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 99999;
+      }
+    }
+  }
+}
+
+.hidden {
+  display: none;   
+}

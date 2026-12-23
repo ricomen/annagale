@@ -1,0 +1,194 @@
+.main-about {
+  .block-caption {
+    margin-bottom: 90px;
+    @include response(1250px){
+      margin-bottom: 75px;
+    }
+    @include response(1023px){
+      margin-bottom: 45px;
+    }
+    @include response(767px){
+      margin-bottom: 25px;
+    }
+  }
+  .section-welcome {
+    margin-bottom: 185px;
+    @include response(1023px){
+      margin-bottom: 45px;
+    }
+    &__container {
+      padding: 0;
+    }
+    &__inner {
+      padding: 114px 74px;
+      @include response(1023px){
+        padding: 74px;
+      }
+      @include response(767px){
+        padding: 44px;
+      }
+      @include response(479px){
+        padding: 32px;
+      }
+      .scroll-block {
+        margin: 0;
+      }
+    }
+    &__pic {
+      top: -110px;
+    }
+  }
+  .section-special {
+    .block-caption-team {
+      margin-bottom: 44px;
+    }
+    .special-slider-team {
+      margin: 0;
+      .slick-slide {
+        box-shadow: 0px 25px 24px rgba(58, 62, 77, 0.08);
+      }
+    }
+  }
+  .structure {
+    margin-bottom: 75px;
+    @include response(1023px){
+      margin-bottom: 45px;
+    }
+  }
+}
+.about-container {
+  .section-welcome {
+    &__pic {
+      right: unset;
+    }
+    &__container {
+      padding: 0;
+    }
+    &__inner {
+      padding: 114px 74px;
+      @include response(1023px){
+        padding: 74px;
+      }
+      @include response(767px){
+        padding: 44px;
+      }
+      @include response(479px){
+        padding: 32px;
+      }
+      .scroll-block {
+        margin: 0;
+      }
+    }
+  }
+}
+.certificates {
+  padding: 0 15px;
+  &__img {
+    display: block;
+    border: 12px solid #fff;
+    > img {
+      width: 100%;
+    }
+    @include response(1249px){
+      img {
+        margin: 0 auto;
+      }
+    }
+    @include response(767px){
+      img {
+        width: auto;
+        max-height: 300px;
+      }
+    }
+  }
+}
+.base-certificates {
+  .fancybox-toolbar {
+    @include response(1023px){
+      right: 0;
+      top: 0;
+    }
+    .fancybox-button--close {
+      @include response(1250px){
+        height: 36px;
+        width: 36px;
+        padding: 0;
+      }
+    }
+    .fancybox-button--zoom {
+      display: none !important;
+    }
+    .fancybox-button--play {
+      display: none !important;
+    }
+    .fancybox-button--thumbs {
+      display: none !important;
+    }
+  }
+  .fancybox-navigation {
+    .fancybox-button--arrow_left {
+      left: 0;
+      outline: none;
+      // padding: 0;
+    }
+    .fancybox-button--arrow_right {
+      right: 0;
+      outline: none;
+      // padding: 0;
+    }
+  }
+}
+.team-member {
+  background-color: $white;
+  // box-shadow: 0px 25px 60px rgba(58, 62, 77, 0.08);
+  padding: 15px;
+  max-width: 96%;
+  @include response(1023px){
+    max-width: 90%;
+  }
+  @include response(479px){
+    max-width: 100%;
+  }
+  &__box {}
+  &__block {
+  }
+  &__border {
+    padding-top: 25px;
+    &::before {
+      top: 160px;
+    }
+    &::after {
+      bottom: 100px;
+    }
+  }
+  &__name {
+    font-size: 16px;
+    line-height: 22px;
+    text-align: center;
+    text-transform: uppercase;
+    color: $tundora;
+    margin-bottom: 4px;
+  }
+  &__subtitle {
+    font-size: 14px;
+    line-height: 22px;
+    text-align: center;
+    color: $gray;
+    margin-bottom: 48px;
+    > p {
+      margin: 0;
+    }
+  }
+  &__pic {
+    padding: 0 12px 12px;
+  }
+  &__bg {
+    background-color: #f0f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    > img {
+      margin-top: -25px;
+    }
+  }
+}

@@ -1,0 +1,48 @@
+.main-not-found {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  min-height: calc(100vh - 135px);
+  height: 100%;
+  &__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 150px 0;
+    @include response(1439px){
+      padding: 130px 0;
+    }
+    @include response(1365px){
+      padding: 110px 0;
+    }
+    @include response(1249px){
+      padding: 90px 0;
+    }
+    @include response(1023px){
+      padding: 75px 0;
+    }
+    @include response(767px){
+      padding: 45px 0;
+    }
+    .contact-box {
+      max-width: 605px;
+      margin: 0 auto;
+      .checkout-notific__title {
+        font-size: 45px;
+        line-height: 50px;
+        text-align: center;
+        color: $tundora;
+        margin-bottom: 6px;
+        @include response(767px) {
+          font-size: 38px;
+          line-height: 44px;
+        }
+      }
+      .checkout-notific__subtitle {
+        max-width: 360px;
+        padding: 0 10px;
+      }
+    }
+  }
+}

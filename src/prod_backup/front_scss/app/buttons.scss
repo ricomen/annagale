@@ -1,0 +1,47 @@
+.btn {
+  font-family: 'OpenSans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: $white;
+  text-transform: uppercase;
+  text-decoration: none;
+  background-color: $apple;
+  border: 2px solid $apple;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  padding: 12px 15px;
+  cursor: pointer;
+  width: 100%;
+  transition: all .3s ease;
+  @include response(767px) {
+    padding: 12px 8px;
+    width: 100%;
+    max-width: 100%!important;
+  }
+  &.disabled{
+    background: #a5a5a5!important;
+    border-color: #a5a5a5!important;
+    pointer-events: none;
+  }
+}
+.btn-default {
+  @include hover() {
+    background-color: transparent;
+    color: $apple;
+  }
+}
+.btn-transp {
+  border: 2px solid $apple;
+  background-color: $white;
+  color: $apple;
+  @include hover() {
+    background-color: $apple;
+    color: $white;
+  }
+}

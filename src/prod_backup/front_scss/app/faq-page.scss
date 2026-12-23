@@ -1,0 +1,156 @@
+.main-faq-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  @include response(1023px) {
+    flex-wrap: wrap;
+  }
+  .accordion {
+    max-width: 650px;
+    width: 100%;
+    padding-right: 15px;
+    @include response(1023px) {
+      max-width: 100%;
+      padding: 0 0 35px;
+    }
+  }
+}
+.accordion {
+  &__holder {
+    border: 2px solid $white;
+    transition: .4s ease-out;
+    margin-bottom: 22px;
+    &:last-child {
+      margin: 0;
+    }
+  }
+}
+.trigger {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: $tundora;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: $white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  padding: 20px 45px 20px 22px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: .4s ease-out;
+  position: relative;
+  @include response(767px){
+    padding: 15px 45px 15px 15px;
+  }
+  i {
+    height: 14px;
+    width: 14px;
+    min-width: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    &::after,
+    &::before {
+      content: '';
+      display: block;
+      position: absolute;
+      transition: .4s ease-out;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    &::after {
+      height: 100%;       
+      width: 2px;
+      background-color: $apple;
+      transform: translate(-50%, -50%) rotate(0);
+    }
+    &::before {
+      width: 100%;
+      height: 2px;
+      background-color: $apple;
+    }
+  }
+  &__content {
+    background-color: $white;
+    font-size: 14px;
+    line-height: 22px;
+    color: $gray;
+    padding: 20px 44px 15px 26px;
+    display: none;
+    p {
+      margin: 0 0 15px;
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+}
+.no-shadow-trigger {
+  box-shadow: none;
+}
+.active-acc {
+  border: 2px solid $porcelain;
+  .trigger {
+    border-bottom: 1px solid $porcelain;
+    i {
+      &::before {
+        background-color: #f76163;
+      }
+      &::after {
+        background-color: #f76163;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+    }
+  }
+}
+
+.contact-box {
+  padding: 32px;
+  background-color: $white;
+  max-width: 466px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(58, 62, 77, 0.08);
+  @include response(1023px) {
+    margin: 0 auto;
+  }
+  @include response(767px) {
+    padding: 15px;
+  }
+  &__wrap {
+    background: $alabaster url(../images/bg-contact-box2.png);
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: auto;
+  }
+  &__inner {
+  }
+  &__border {
+    &::after,
+    &::before {
+      padding: 0 14px;
+    }
+    &::after {
+      bottom: 185px;
+      right: -33px;
+      background: linear-gradient(to bottom, transparent 50%, #fff 50%);
+    }
+    &::before {
+      top: 135px;
+      left: -29px;
+      background: linear-gradient(to bottom, #fff 50%, #fbfbfb 50%);
+    }
+    .form {
+      padding: 35px 10px 30px;
+      .convention {
+        justify-content: center;
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+.main-registration {
+  min-height: 65vh;
+}
+.main-registration-block {
+  .contact-box {
+    max-width: 926px;
+    padding: 15px;
+    .form {
+      padding: 45px 52px 60px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      @include response(1023px) {
+        flex-direction: column;
+        align-self: center;
+      }
+      @include response(767px) {
+        padding: 35px;
+      }
+      @include response(479px) {
+        padding: 15px;
+      }
+      &__col {
+        max-width: 330px;
+        width: 100%;
+        @include response(1023px) {
+          margin: 0 auto;
+        }
+        &:first-child {
+          margin-right: 85px;
+          @include response(1023px) {
+            margin-right: auto;
+            padding-right: 15px;
+          }
+          @include response(1023px) {
+            padding: 0;
+          }
+        }
+        &:last-child {
+          .form__box {
+            margin-bottom: 24px;
+          }
+        }
+        .convention {
+          justify-content: flex-start;
+          margin-bottom: 13px;
+        }
+      }
+      &__title {
+        text-align: left;
+        font-size: 24px;
+        line-height: 30px;
+        color: $tundora;
+        @include response(1023px) {
+          text-align: center;
+        }
+      }
+      &__box {
+        max-width: 330px;
+        margin: 0 auto 34px;
+      }
+      .btn {
+        max-width: 221px;
+        margin: 0;
+        @include response(1023px) {
+          margin: 0 auto;
+        }
+      }
+      &.form-fix-login {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        .form__col {
+          margin: 34px auto 0;
+        }
+        .form__title {
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+
+.alert.alert-danger.alert-dismissible {
+  padding-bottom: 18px;
+}

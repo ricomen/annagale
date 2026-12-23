@@ -1,0 +1,143 @@
+.blog-section {
+  .title {
+    margin-bottom: 20px;
+  }
+}
+.blog-list {
+  margin: 0 -8px 60px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: wrap;
+  @include response(1023px){
+    margin: 0 -8px 45px;
+  }
+  &__items {
+    max-width: 33.3333%;
+    flex: 1 1 33.3333%;
+    width: 100%;
+    padding: 0 8px 18px;
+    @include response(1023px) {
+      max-width: 50%;
+      flex-basis: 50%;
+    }
+    @include response(767px) {
+      max-width: 100%;
+      flex-basis: auto;
+    }
+  }
+  &__box {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: $white;
+    box-shadow: 0px 25px 60px rgba(58, 62, 77, 0.08);
+    @include hover() {
+      .blog-list__link {
+        &::after {
+          content: '';
+          display: block;
+          opacity: 1;
+          visibility: visible;
+          z-index: 0;
+        }
+      }
+    }
+  }
+  &__link {
+    display: block;
+    width: 100%;
+    position: relative;
+    &::after {
+      content: '';
+      display: block;
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.2);
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      transition: .4s ease-out;
+      opacity: 0;
+      visibility: hidden;
+      z-index: -1;
+    }
+    > img {
+      width: 100%;
+    }
+  }
+  &__holder {
+    padding: 28px 25px 20px;
+    background-color: $white;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    @include response(1023px) {
+      padding: 18px;
+    }
+  }
+  &__title {
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    color: $tundora;
+    margin-bottom: 20px;
+    display: block;
+    text-align: left;
+    @include response(1023px) {
+      margin-bottom: 14px;
+    }
+  }
+  &__desc {
+    font-size: 14px;
+    line-height: 22px;
+    color: $gray;
+    text-align: left;
+    padding-bottom: 28px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid $porcelain;
+    @include response(1023px) {
+      padding-bottom: 16px;
+    }
+  }
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__data {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  &__icon {
+    display: flex;
+    margin-right: 9px;
+  }
+  &__time {
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #4f4f4f;
+  }
+  &__more {
+    display: block;
+    font-size: 14px;
+    line-height: 22px;
+    color: $apple;
+    border-bottom: 1px dashed $apple;
+    opacity: 0.8;
+    transition: .3s ease-out;
+    @include hover() {
+      opacity: 1;
+      border-bottom: 1px dashed transparent;
+    }
+  }
+}

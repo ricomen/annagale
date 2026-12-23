@@ -1,0 +1,17 @@
+@mixin font($fontname, $filename, $fontweight, $fontstyle) {
+  @font-face {
+    font-family: $fontname;
+    src: url(#{'../fonts/'+$filename+'.eot'});
+    src:
+      local('😥'),
+      url(#{'../fonts/'+$filename+'.woff'}) format("woff"),
+      url(#{'../fonts/'+$filename+'.ttf'}) format("truetype");
+    font-weight: $fontweight;
+    font-style: $fontstyle;
+  }
+}
+
+@include font('Georgia', 'Georgia', 400, normal);
+@include font('Georgia', 'Georgia-Bold', 700, bold);
+@include font('Georgia', 'Georgia-BoldItalic', 700, italic);
+@include font('Georgia', 'Georgia-Italic', 400, italic);

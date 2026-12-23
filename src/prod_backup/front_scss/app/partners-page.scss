@@ -1,0 +1,44 @@
+.main-partners {
+  .structure {
+    margin-bottom: 105px;
+    &__title {
+      color: $tundora;
+    }
+    &__box {
+      margin-left: -25px;
+      max-width: 760px;
+      @include response(1023px){
+        margin: 0;
+      }
+    }
+    &__pic {
+      @include response(767px){
+        text-align: center;
+        > img {
+          width: auto;
+        }
+      }
+    }
+    &__text {
+      max-height: 290px;
+    }
+    &__outer {
+      max-height: 440px;
+    }
+  }
+}
+.partners-video {
+  margin-bottom: 80px;
+  height: 490px;
+  @include response(1023px) {
+    height: 390px;
+    margin-bottom: 60px;
+  }
+  @include response(767px) {
+    height: 290px;
+    margin-bottom: 40px;
+  }
+  > div {
+    height: 100%;
+  }
+}
