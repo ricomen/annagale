@@ -27,27 +27,23 @@
         top: 50%;
         transform: translateY(-50%) scaleX(-1);
       }
-      .widget-elem__items{
-        svg{
-          width: 24px;
-          height: 24px;
-        }
-      }
-      .header__phone,.widget-elem__items:not([data-for="popup-basket"]),.header__slider-wrap{
+      // .widget-elem__items{
+      //   svg{
+      //     width: 24px;
+      //     height: 24px;
+      //   }
+      // }
+      .header__phone,.widget-elem .widget-elem__items:not([data-sidecart-open]){
         display: none!important;
       }
     }
   }
   &__phone {
-    margin-right: 22px;
-    @include response(1280px){
-      margin-right: 16px;
-    }
     a {
-      font-size: 16px;
-      line-height: 22px;
+      font-size: 12px;
+      line-height: 1;
       font-weight: 600;
-      color: $black;
+      color: inherit;
       transition: .3s ease;
       @include response(1280px){
         font-size: 14px;
@@ -105,7 +101,6 @@
       padding: 10px 13px;
       @include response(1023px){
         padding: 10px;
-        margin: -10px 0;
         position: relative;
         z-index: 1;
       }
@@ -115,11 +110,13 @@
     }
     &-text {
       font-weight: normal;
-      font-size: 12px;
       line-height: 16px;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: $fern;
+      @media (min-width:1023px){
+        font-size: 12px;
+      }
     }
     @include response(767px){
       margin-left: auto;
@@ -166,9 +163,6 @@
     position: relative;
     width: 178px;
     @include response(1365px){
-      width: 148px;
-    }
-    @include response(767px){
       width: auto;
     }
   }
@@ -359,17 +353,36 @@
 .widget-elem {
   display: flex;
   flex-direction: column;
+  align-items: end;
   gap: 10px;
+  margin-bottom: 22px;
+  @include response(1023px){
+    margin-bottom: 0;
+  }
 
   &__list {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     @include response(1365px){
       gap: 10px
     }
   }
+
+  &__phone {
+    a {
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 600;
+      color: $fern;
+      white-space: nowrap;
+    }
+    @include response(1023px){
+      display: none;
+     }
+  }
+  
   &__items {
     cursor: pointer;
     display: flex;
@@ -385,13 +398,38 @@
         }
       }
     }
-    > a {
+    > a,
+    > button {
       display: flex;
       justify-content: center;
       align-items: center;
       svg {
         path {
           transition: .3s ease-out;
+        }
+      }
+    }
+    > button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      line-height: 0;
+      cursor: pointer;
+    }
+    > button:focus-visible,
+    > a:focus-visible,
+    .widget-elem__icon:focus-visible {
+      outline: 2px solid $apple;
+      outline-offset: 3px;
+    }
+    @media only screen and (min-width: 1025px) {
+      &:hover {
+        > a svg path,
+        > button svg path,
+        .widget-elem__icon svg path {
+          fill: $apple;
         }
       }
     }
@@ -430,12 +468,20 @@
     align-items: center;
     transform: translateY(0);
     transition: transform .4s ease-out;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
   }
 }
 
 .widget-search {
   position: relative;
   height: 17px;
+  .search__inp::-webkit-search-cancel-button {
+    display: none;
+  }
   .search {
     position: absolute;
     right: 13px;
@@ -775,60 +821,4 @@
 .active-mob {
   background-color: rgba(0, 0, 0, 0.50);
   transform: translateX(0);
-}
-
-// Виджет в шапке ==============================================================================================================================================================================================================================================================================
-
-.widget-elem__items {
-  > a,
-  > button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    svg path {
-      transition: .3s ease-out;
-    }
-  }
-
-  > button {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    color: inherit;
-    line-height: 0;
-    cursor: pointer;
-  }
-
-  > button:focus-visible,
-  > a:focus-visible,
-  .widget-elem__icon:focus-visible {
-    outline: 2px solid $apple;
-    outline-offset: 3px;
-  }
-
-  @media only screen and (min-width: 1025px) {
-    &:hover {
-      > a svg path,
-      > button svg path,
-      .widget-elem__icon svg path {
-        fill: $apple;
-      }
-    }
-  }
-}
-
-.widget-elem__icon {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  line-height: 0;
-}
-
-.widget-search {
-  .search__inp::-webkit-search-cancel-button {
-    display: none;
-  }
 }

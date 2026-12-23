@@ -215,10 +215,6 @@ pixel_script_filename = 'catalog/view/javascript/facebook/facebook_pixel_3_1_0.j
   <header class="header" >
     {% include 'default/template/common/_ticker.twig' %}
     <div class="header__holder">
-      <div class="header__phone">
-        <a href="tel:{{ telephone }}">{{ telephone }}</a>
-      </div>
-
       <div class="header__slider">
         <div class="header__slider-holder">
           <div class="header__slider-wrap">
@@ -310,6 +306,9 @@ pixel_script_filename = 'catalog/view/javascript/facebook/facebook_pixel_3_1_0.j
         {% endif %}
       </div>
       <div class="widget-elem">
+        <div class="header__phone">
+          <a href="tel:{{ telephone }}">{{ telephone }}</a>
+        </div>
         <ul class="widget-elem__list">
           <li class="widget-elem__items popup-open" data-for="popup-call-back">
             <a href="#">
