@@ -942,6 +942,20 @@ export class MhzCart {
       }
     })
 
+    // Закрываем подсказки города/улицы при взаимодействии с выбором страны,
+    // даже если компонент селекта останавливает всплытие click
+    document.addEventListener('pointerdown', (e)=>{
+      if (e.target.closest('[data-prompt]')) return;
+      if (e.target.closest('[data-country]')||e.target.closest('.select')) {
+        this.closePrompts();
+      }
+    }, true)
+    document.addEventListener('focusin', (e)=>{
+      if (e.target.closest('[data-country]')||e.target.closest('.select')) {
+        this.closePrompts();
+      }
+    }, true)
+
     document.addEventListener('pointerdown', (e)=>{
       if (e.target.closest('[data-prompt]')) {
         this.promptPointerDown = true;
@@ -1941,6 +1955,13 @@ export class MhzCart {
     })
   }
   //=================================================================================================
+  closePrompts() {
+    // Инвалидируем незавершённые запросы подсказок, чтобы ответ не открыл список заново
+    this.promptReqId++;
+    document.querySelectorAll('._prompt-active').forEach(el=>{
+      el.classList.remove('_prompt-active');
+    });
+  }
   async promptValueWrite(target, promptEl) {
     const input = promptEl.parentElement.querySelector('input');
     const value = target.dataset.value;
