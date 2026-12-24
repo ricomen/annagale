@@ -10,6 +10,20 @@ import { isInGiftPeriod } from "../alpine/gift-widget.js";
 const OFORMIT_FLAG_KEY = 'isOformitClicked';
 const OFORMIT_FLAG_TTL = 10 * 60 * 1000; // 10 минут
 
+// DaData locations.country принимает название страны, а не ISO-код
+const DADATA_COUNTRIES = {
+  RU: 'Россия',
+  AZ: 'Азербайджан',
+  AM: 'Армения',
+  BY: 'Беларусь',
+  GE: 'Грузия',
+  KZ: 'Казахстан',
+  KG: 'Кыргызстан',
+  MD: 'Молдова',
+  TJ: 'Таджикистан',
+  UZ: 'Узбекистан',
+};
+
 let md2 = matchMedia('(max-width: 992px)');
 export class MhzCart {
   stepEls;
@@ -47,6 +61,8 @@ export class MhzCart {
 
   isSessionAjaxed = false;
   oformitBound = false;
+  promptReqId = 0;
+  promptPointerDown = false;
 
 
   baseUrl = CHECKOUT_BASE_URL;
@@ -821,7 +837,11 @@ export class MhzCart {
         const cityInput = this.activeStepEl.querySelector('[data-name="city"]');
         if (cityInput) {
           cityInput.value = '';
+          cityInput.parentElement.classList.remove('_prompt-active');
           this.dadataCity = '';
+          this.fias = '';
+          this.orderInfoFirst.dadata = '';
+          this.cities = [];
         }
         this.getSecondStepInfo(this.activeStepEl);
         this.countryQuery();
@@ -922,11 +942,29 @@ export class MhzCart {
       }
     })
 
+    document.addEventListener('pointerdown', (e)=>{
+      if (e.target.closest('[data-prompt]')) {
+        this.promptPointerDown = true;
+      }
+    })
+    document.addEventListener('pointerup', ()=>{
+      if (this.promptPointerDown) {
+        setTimeout(()=>{ this.promptPointerDown = false; }, 0);
+      }
+    })
+    document.addEventListener('pointercancel', ()=>{
+      this.promptPointerDown = false;
+    })
+
     document.addEventListener('click', (e)=>{
 
       const promptEl = e.target.closest('[data-prompt]');
       if (promptEl) {
-        this.promptValueWrite(e.target, promptEl);
+        // e.target может быть <small> или <br> внутри <li> — берём сам пункт списка
+        const promptItem = e.target.closest('li[data-value]');
+        if (promptItem) {
+          this.promptValueWrite(promptItem, promptEl);
+        }
       } 
       if (!promptEl&&!e.target.closest('[data-city]')&&!e.target.closest('[data-street]')) {
         const promptActiveEls = document.querySelectorAll('._prompt-active');
@@ -1125,7 +1163,7 @@ export class MhzCart {
     if (!arr.length) {
       return true;
     }
-    if (object.data?.city?.toLowerCase().indexOf(value)<0||arr.find(e=>e.data.city===object.data.city)) {
+    if (object.data?.city?.toLowerCase().indexOf(value.toLowerCase())<0||arr.find(e=>e.data.city===object.data.city)) {
       return false;
     }
     return true;
@@ -1354,19 +1392,29 @@ export class MhzCart {
   }
   async renderCityPrompt(target, parent) {
     const promptEl = parent.querySelector('[data-prompt]');
+    const value = target.value;
+    const reqId = ++this.promptReqId;
     let findGeoObjects = await this.getCities(target);
-    let html = this.cityPromptForming(findGeoObjects, target.value);
+    // Игнорируем устаревший ответ, потерю фокуса и клик по списку,
+    // иначе подмена innerHTML «съедает» click по выбранному пункту
+    if (reqId !== this.promptReqId || this.promptPointerDown) return;
+    if (!promptEl || !target.isConnected || document.activeElement !== target || target.value !== value || value.trim().length < 3) return;
+    let html = this.cityPromptForming(findGeoObjects, value);
     parent.classList.add('_prompt-active');
-    if (promptEl) {
+    if (promptEl.innerHTML !== html) {
       promptEl.innerHTML = html;
     }
   }
   async renderStreetPrompt(target, parent) {
     const promptEl = parent.querySelector('[data-prompt]');
+    const value = target.value;
+    const reqId = ++this.promptReqId;
     let findGeoObjects = await this.getCities(target, true);
-    let html = this.streetPromptForming(findGeoObjects, target.value);
+    if (reqId !== this.promptReqId || this.promptPointerDown) return;
+    if (!promptEl || !target.isConnected || document.activeElement !== target || target.value !== value || value.trim().length < 3) return;
+    let html = this.streetPromptForming(findGeoObjects, value);
     parent.classList.add('_prompt-active');
-    if (promptEl) {
+    if (promptEl.innerHTML !== html) {
       promptEl.innerHTML = html;
     }
   }
@@ -1400,9 +1448,11 @@ export class MhzCart {
     let findGeoObjects = [];
     var url = "https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address";
     var token = this.dadataToken;
+    const iso = countryEl.options[countryEl.selectedIndex]?.dataset.iso || '';
+    const dadataCountry = DADATA_COUNTRIES[iso] || '*';
     let body = {
       query: query,
-      locations: [{country:'*'}],
+      locations: [{country: dadataCountry}],
       // from_bound: {value:'area'},
       // to_bound: {value:'settlement'},
       count: 20
