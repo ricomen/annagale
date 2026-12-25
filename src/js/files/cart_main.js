@@ -1145,23 +1145,30 @@ export class MhzCart {
       let arr = [];
       let html = '';
       objects.forEach((object, index)=>{
-        (object.data.city||object.data.area)&&this.filterCityPrompt(object, value, arr) ? arr.push(object) : null;
+        (object.data.city||object.data.area) && this.filterCityPrompt(object, value, arr) ? arr.push(object) : null;
       });
   
       this.cities = arr;
   
       if (arr.length) {
         arr.forEach((e, index)=>{
-          let name = '';
-          if (e.data.settlement_with_type) {
-            name = e.data.settlement_with_type;
-          } else {
-            name = e.data.area ? e.data.area : e.data.city
-          }
+          const data = e.data
+          let city = '';
+          // let city = data?.city ? data.city : '';
+          // let city = data?.settlement_with_type || data?.city_with_type || '';
+
+          let area_with_type = data?.region_with_type ? data.region_with_type : '';
+          let region_with_type = data?.area_with_type ? data?.area_with_type : '';
+          if (data.city_with_type) {
+            city = data.city_with_type;
+          } else if (data.settlement_with_type) {
+            city = data.settlement_with_type
+          } else return;
           html += e&&value!==e ? `
-            <li data-value="${name}" data-country-iso="${e.data.country_iso_code}" data-index="${index}">
-              ${name} <br>
-              <small>${e.data.region_with_type}, ${e.data.area_with_type ? e.data.area_with_type : ''}</small>
+            <li data-value="${city}" data-country-iso="${data.country_iso_code}" data-index="${index}">
+              ${city} <br>
+              <small>${area_with_type}${area_with_type && region_with_type && ', '}${region_with_type}</small>
+              <!--<small>${e.data.region_with_type} ${e.data.area_with_type ? e.data.area_with_type : ''}</small>-->
             </li>\n` : '';
         });
       } else {
@@ -1466,10 +1473,17 @@ export class MhzCart {
     const dadataCountry = DADATA_COUNTRIES[iso] || '*';
     let body = {
       query: query,
-      locations: [{country: dadataCountry}],
-      // from_bound: {value:'area'},
-      // to_bound: {value:'settlement'},
-      count: 20
+      locations: [
+        {country: dadataCountry}
+      ],
+      from_bound: {
+        value: "city"
+      },
+      to_bound: {
+        value: "settlement"
+      },
+      count: 7,
+      restrict_value: true,
     }
 
     var options = {
@@ -1548,9 +1562,9 @@ export class MhzCart {
       objectManager: null,
     }
 
-    if (this.sdekObj.mapEl&&ymaps) {
-      this.mapInit();
-    }
+    // if (this.sdekObj.mapEl && ymaps) {
+    //   this.mapInit();
+    // }
     this.sdekMapListActions();
   }
   async sdekMapListActions() {
