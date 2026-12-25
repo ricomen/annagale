@@ -1152,13 +1152,11 @@ export class MhzCart {
   
       if (arr.length) {
         arr.forEach((e, index)=>{
-          const data = e.data
+          const data = e.data;
+          const region = (data?.region_with_type || '').trim();
+          const area = (data?.area_with_type || '').trim();
+          const location = [region, area].filter(Boolean).join(', ');
           let city = '';
-          // let city = data?.city ? data.city : '';
-          // let city = data?.settlement_with_type || data?.city_with_type || '';
-
-          let area_with_type = data?.region_with_type ? data.region_with_type : '';
-          let region_with_type = data?.area_with_type ? data?.area_with_type : '';
           if (data.city_with_type) {
             city = data.city_with_type;
           } else if (data.settlement_with_type) {
@@ -1167,8 +1165,7 @@ export class MhzCart {
           html += e&&value!==e ? `
             <li data-value="${city}" data-country-iso="${data.country_iso_code}" data-index="${index}">
               ${city} <br>
-              <small>${area_with_type}${area_with_type && region_with_type && ', '}${region_with_type}</small>
-              <!--<small>${e.data.region_with_type} ${e.data.area_with_type ? e.data.area_with_type : ''}</small>-->
+              <small>${location}</small>
             </li>\n` : '';
         });
       } else {
